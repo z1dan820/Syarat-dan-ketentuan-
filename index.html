@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Syarat & Ketentuan Penerbitan</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    body {
+      font-family: Inter, system-ui, sans-serif;
+      background: linear-gradient(135deg, #eef2f7, #e5e9f0);
+      margin: 0;
+      padding: 32px;
+      color: #1f2937;
+    }
+    .container {
+      max-width: 820px;
+      margin: auto;
+      background: #fff;
+      padding: 40px;
+      border-radius: 18px;
+      box-shadow: 0 25px 50px rgba(0,0,0,0.1);
+    }
+    h1 {
+      text-align: center;
+      margin-bottom: 8px;
+    }
+    .subtitle {
+      text-align: center;
+      color: #6b7280;
+      margin-bottom: 32px;
+    }
+    h2 {
+      margin-top: 32px;
+    }
+    p, li {
+      line-height: 1.8;
+      font-size: 16px;
+    }
+    ul {
+      padding-left: 22px;
+    }
+    .agree-box {
+      margin-top: 40px;
+      padding: 24px;
+      background: #f9fafb;
+      border-radius: 14px;
+      border: 1px solid #e5e7eb;
+    }
+    .agree-box label {
+      display: flex;
+      gap: 12px;
+      cursor: pointer;
+      font-size: 16px;
+    }
+    input[type="checkbox"] {
+      transform: scale(1.2);
+      margin-top: 4px;
+    }
+    button {
+      width: 100%;
+      margin-top: 26px;
+      padding: 18px;
+      font-size: 17px;
+      font-weight: 600;
+      border: none;
+      border-radius: 14px;
+      background: #22c55e;
+      color: #fff;
+      opacity: 0.6;
+      cursor: not-allowed;
+      transition: 0.3s;
+    }
+    button.active {
+      opacity: 1;
+      cursor: pointer;
+      box-shadow: 0 10px 20px rgba(34,197,94,0.3);
+    }
+    footer {
+      text-align: center;
+      margin-top: 36px;
+      font-size: 14px;
+      color: #6b7280;
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <h1>Syarat & Ketentuan</h1>
+  <div class="subtitle">Kerja Sama Penerbitan Buku</div>
+
+  <h2>Ketentuan Umum</h2>
+  <ul>
+    <li>Hak cipta sepenuhnya tetap menjadi milik penulis.</li>
+    <li>Penerbit memiliki hak menerbitkan dan mendistribusikan karya.</li>
+    <li>Naskah disesuaikan dari jurnal ke format buku.</li>
+    <li>Editing, layout, desain, ISBN, dan distribusi ditangani penerbit.</li>
+    <li>Laporan penjualan disampaikan secara transparan.</li>
+  </ul>
+
+  <h2>Pembagian Hasil</h2>
+  <ul>
+    <li>Pembagian hasil berdasarkan kesepakatan bersama.</li>
+    <li>Pembayaran sesuai laporan penjualan.</li>
+  </ul>
+
+  <div class="agree-box">
+    <label>
+      <input type="checkbox" id="agree">
+      Saya telah membaca dan menyetujui seluruh syarat & ketentuan di atas.
+    </label>
+
+    <button id="actionBtn">
+      Setujui & Lanjutkan
+    </button>
+  </div>
+
+  <footer>
+    © [Nama Penerbit]
+  </footer>
+</div>
+
+<script>
+const sheetURL =
+"https://docs.google.com/spreadsheets/d/e/2PACX-1vQy2y-9ZFZEShV55_XVAOEM4VP7OcupvrmHhDug45J2mGqhTTCD5F6j4kj4gANd4iVVF3pfPk-MVTcH/pub?output=csv";
+
+let targetLink = "";
+
+fetch(sheetURL)
+  .then(res => res.text())
+  .then(csv => {
+    csv.split("\n").forEach(row => {
+      const cols = row.split(",");
+      const key = cols[0]?.trim().replace(/\r/g, "");
+      const value = cols[1]?.trim().replace(/\r/g, "");
+
+      // 🔥 SESUAI FORMAT SHEETS KAMU
+      if (key === "share_link") {
+        targetLink = value;
+      }
+    });
+  });
+
+const agree = document.getElementById("agree");
+const btn = document.getElementById("actionBtn");
+
+// initial state
+btn.style.opacity = "0.6";
+btn.style.cursor = "not-allowed";
+
+agree.addEventListener("change", () => {
+  if (agree.checked && targetLink) {
+    btn.classList.add("active");
+    btn.style.opacity = "1";
+    btn.style.cursor = "pointer";
+  } else {
+    btn.classList.remove("active");
+    btn.style.opacity = "0.6";
+    btn.style.cursor = "not-allowed";
+  }
+});
+
+btn.addEventListener("click", () => {
+  if (!agree.checked) {
+    alert("Silakan setujui syarat & ketentuan terlebih dahulu.");
+    return;
+  }
+  if (!targetLink) {
+    alert("Link tujuan belum tersedia.");
+    return;
+  }
+  window.location.href = targetLink;
+});
+</script>
+
+</body>
+</html>
